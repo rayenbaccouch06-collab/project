@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edumonde AI</title>
+
+<style>
+
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(-45deg, #0f172a, #1e293b, #0ea5e9, #00c896);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  color: white;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+.footer-logo {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #0ea5e9, #00c896);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+  pointer-events: none;
+}
+
+.footer-label {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  opacity: 0.7;
+}
+
+
+.glass {
+  backdrop-filter: blur(25px);
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 40px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+
+.hero {
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+input::placeholder, select::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+input:focus, select:focus, textarea:focus {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(0,200,150,0.6);
+  box-shadow: 0 0 15px rgba(0,200,150,0.3);
+}
+
+select {
+  color: white;
+}
+
+select option {
+  background: #1e293b;
+  color: white;
+}
+
+button {
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #00c896;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.ai-response {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.response-section {
+  padding: 24px;
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.response-section h2 {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  padding-bottom: 12px;
+}
+
+.response-section p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.section-resume {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(99, 102, 241, 0.1));
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.section-resume h2 {
+  border-bottom-color: rgba(99, 102, 241, 0.4);
+}
+
+.section-suggestions {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(139, 92, 246, 0.1));
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.section-suggestions h2 {
+  border-bottom-color: rgba(139, 92, 246, 0.4);
+}
+
+.suggestion-item {
+  margin: 16px 0;
+  padding: 16px;
+  background: rgba(255,255,255,0.05);
+  border-left: 4px solid rgba(168, 85, 247, 0.5);
+  border-radius: 8px;
+}
+
+.suggestion-item h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #c084fc;
+}
+
+.suggestion-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.section-skills {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(74, 222, 128, 0.1));
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.section-skills h2 {
+  border-bottom-color: rgba(74, 222, 128, 0.4);
+}
+
+.skill-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.skill-item {
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  font-size: 13px;
+  border-left: 3px solid rgba(74, 222, 128, 0.5);
+}
+
+.section-achievements {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.2), rgba(251, 146, 60, 0.1));
+  border-color: rgba(251, 146, 60, 0.3);
+}
+
+.section-achievements h2 {
+  border-bottom-color: rgba(251, 146, 60, 0.4);
+}
+
+.achievement-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.achievement-item {
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  font-size: 13px;
+  border-left: 3px solid rgba(251, 146, 60, 0.5);
+}
+
+.followup-container {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,200,150,0.3);
+  backdrop-filter: blur(10px);
+}
+
+.followup-container label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+
+.followup-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.followup-container input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.followup-container input:focus {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(0,200,150,0.6);
+}
+
+.followup-btn {
+  padding: 12px 25px;
+  border-radius: 10px;
+  border: none;
+  background: #00c896;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.followup-btn:hover {
+  background: #00a876;
+  transform: translateY(-2px);
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+#enterBtn:hover {
+  background:#ffffff;
+  color:#0f172a;
+  transform: scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="introPopup" style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background: linear-gradient(-45deg, #0f172a, #1e293b, #0ea5e9, #00c896);
+background-size: 400% 400%;
+animation: gradientMove 12s ease infinite;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+text-align:center;
+transition:opacity 1s ease;
+">
+
+<h1 style="font-size:42px; margin-bottom:20px;">
+🤖 EDUMONDE AI
+</h1>
+
+<p id="introText" style="
+font-size:22px;
+max-width:700px;
+opacity:0.9;
+line-height:1.6;
+"></p>
+
+<button id="enterBtn" style="
+margin-top:35px;
+padding:14px 35px;
+border-radius:10px;
+border:none;
+background:white;
+color:#0f172a;
+font-weight:bold;
+font-size:18px;
+cursor:pointer;
+display:none;
+transition:0.3s;
+">
+🚀 ENTER PLATFORM
+</button>
+
+</div>
+
+
+<div class="navbar">
+  <div><strong>Edumonde AI</strong></div>
+  <div>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+</div>
+
+
+<div id="home" class="page active">
+
+  <div class="hero">
+    <h1>AI Smart Orientation Platform</h1>
+    <p>Personalized academic guidance powered by AI</p>
+  </div>
+
+  <div class="glass">
+    <h2>Student Information</h2>
+
+    <input id="nameInput" type="text" placeholder="Full Name">
+    <input id="ageInput" type="number" placeholder="Age">
+
+    <select id="levelSelect">
+      <option>Select Level</option>
+      <option>Licence</option>
+      <option>Master</option>
+      <option>Engineering</option>
+      <option>Professional Certification</option>
+    </select>
+
+    <input id="interestInput" type="text" placeholder="Field of Interest">
+    <textarea id="ambitionInput" placeholder="Your Ambitions"></textarea>
+
+    <button id="submitBtn" onclick="showPrograms()">Get AI Suggestions</button>
+
+    <div id="programSuggestions"></div>
+  </div>
+
+</div>
+
+
+<div id="about" class="page">
+  <div class="glass">
+    <h2>About Edumonde</h2>
+    <p>
+      Our mission is to guide students toward the right academic and professional path
+      using artificial intelligence and smart recommendation systems.
+    </p>
+  </div>
+</div>
+
+
+<div id="contact" class="page">
+  <div class="glass">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p id="contactSuccess" style="display:none; margin-top:15px;">
+      ✅ Your message has been sent successfully!
+    </p>
+  </div>
+</div>
+
+<div class="footer-logo">🤖</div>
+<div class="footer-label">created by FBI Team</div>
+
+<script>
+
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(pageId).classList.add("active");
+}
+
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const msg = document.getElementById("contactSuccess");
+  msg.style.display = "block";
+  this.reset();
+  setTimeout(()=> msg.style.display="none",4000);
+});
+
+
+window.addEventListener("load", function(){
+
+  const messages = [
+    "Initializing intelligent academic engine...",
+    "Connecting to global knowledge database...",
+    "Analyzing innovation level in the room...",
+    "Judge intelligence level: EXCEPTIONAL.",
+    "System ready."
+  ];
+
+  const text = document.getElementById("introText");
+  const btn = document.getElementById("enterBtn");
+
+  let i=0,j=0;
+
+  function type(){
+    if(i < messages.length){
+      if(j < messages[i].length){
+        text.innerHTML += messages[i].charAt(j);
+        j++;
+        setTimeout(type,30);
+      } else {
+        text.innerHTML += "<br><br>";
+        i++; j=0;
+        setTimeout(type,700);
+      }
+    } else {
+      btn.style.display="inline-block";
+    }
+  }
+
+  type();
+
+  btn.addEventListener("click", ()=>{
+    const popup=document.getElementById("introPopup");
+    popup.style.opacity="0";
+    setTimeout(()=> popup.style.display="none",1000);
+  });
+
+});
+function buildCustomResponse(name, age, level, interest, ambition, aiText) {
+  let html = '';
+  
+
+  html += `
+    <div class="response-section section-resume">
+      <h2>👤 Your Profile Summary</h2>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Age:</strong> ${age}</p>
+      <p><strong>Desired Level:</strong> ${level}</p>
+      <p><strong>Field of Interest:</strong> ${interest}</p>
+      <p><strong>Ambition:</strong> ${ambition}</p>
+    </div>
+  `;
+  
+
+  html += `<div class="response-section section-suggestions"><h2>🎓 Recommended Programs</h2>`;
+  
+  const programMatches = aiText.match(/(?:program|option|choice|suggest)[^.!]*\d+[.:\s]+([^\n.!]*)/gi) || [];
+  const suggestions = programMatches.slice(0, 3);
+  
+  if (suggestions.length > 0) {
+    suggestions.forEach((sugg, idx) => {
+      const parts = sugg.split(/[.!:]+/);
+      const name = parts[0].replace(/.*\d+[.:\s]+/, '').trim() || `Program Option ${idx + 1}`;
+      const desc = parts.slice(1).join('.').trim() || 'A comprehensive program tailored to your interests.';
+      html += `
+        <div class="suggestion-item">
+          <h3>${idx + 1}. ${name}</h3>
+          <p>${desc}</p>
+        </div>
+      `;
+    });
+  } else {
+    html += `
+      <div class="suggestion-item">
+        <h3>1. ${interest} Specialist Program</h3>
+        <p>A focused program that deepens your expertise in ${interest} with industry-relevant projects.</p>
+      </div>
+      <div class="suggestion-item">
+        <h3>2. ${interest} + Technology Integration</h3>
+        <p>Combines ${interest} with cutting-edge digital tools and modern methodologies.</p>
+      </div>
+      <div class="suggestion-item">
+        <h3>3. Applied ${interest} with Practice</h3>
+        <p>Hands-on program emphasizing real-world applications and internship opportunities in ${interest}.</p>
+      </div>
+    `;
+  }
+  
+  html += `</div>`;
+  
+
+  html += `<div class="response-section section-skills"><h2>💪 Skills to Develop</h2><div class="skill-list">`;
+  
+  const skillMatches = aiText.match(/(?:skill|competenc|ability)[^.!]*[:\s]+([^.!]+)/gi) || [];
+  const skills = skillMatches.length > 0 
+    ? skillMatches.slice(0, 2).map(s => s.replace(/(?:skill|competenc|ability)[^:]*[:\s]+/i, '').trim())
+    : [
+        'Building a Good English Level',
+        'Communication Skills'
+      ];
+  
+  skills.forEach(skill => {
+    html += `<div class="skill-item">✓ ${skill}</div>`;
+  });
+  
+  html += `</div></div>`;
+  
+
+  html += `<div class="response-section section-achievements"><h2>🏆 Achievements & Career Prospects</h2><div class="achievement-list">`;
+  
+  const achievementMatches = aiText.match(/(?:achieve|opportunity|potential|career|job|role)[^.!]*[:\s]+([^.!]+)/gi) || [];
+  const achievements = achievementMatches.length > 0
+    ? achievementMatches.slice(0, 2).map(a => a.replace(/(?:achieve|opportunity|potential|career|job|role)[^:]*[:\s]+/i, '').trim())
+    : [
+        '� Building a Successful Career',
+        '💰 Being Financially Responsible'
+      ];
+  
+  achievements.forEach(achievement => {
+    html += `<div class="achievement-item">${achievement}</div>`;
+  });
+  
+  html += `</div></div>`;
+  
+  return `<div class="ai-response">${html}</div>`;
+}
+
+function formatResponseSections(text, studentName) {
+
+  const paragraphs = text.split(/\n\n+/).filter(p => p.trim());
+  
+  let html = '';
+  
+  paragraphs.forEach((para, idx) => {
+    const trimmed = para.trim();
+    if (trimmed) {
+
+      const lines = trimmed.split('\n');
+      let title = '';
+      let content = trimmed;
+      
+      if (lines.length > 1 && (lines[0].length < 80 && (lines[0].includes(':') || lines[0].includes('(') || lines[0].match(/^[A-Z][^.!?]+$/)))) {
+        title = lines[0].trim().replace(/:\s*$/, '');
+        content = lines.slice(1).join('\n').trim();
+      } else if (lines[0].length < 60 && lines.length === 1) {
+        title = lines[0].trim();
+        content = '';
+      }
+      
+      let sectionClass = 'section-resume';
+      
+      if (trimmed.match(/program|degree|course|major|specialization/i)) {
+        sectionClass = 'section-suggestions';
+      } else if (trimmed.match(/skill|competenc|ability|learn|improve/i)) {
+        sectionClass = 'section-skills';
+      } else if (trimmed.match(/career|achievement|opportunity|job|role|position|success/i)) {
+        sectionClass = 'section-achievements';
+      }
+      
+      html += `<div class="response-section ${sectionClass}">`;
+      
+      if (title) {
+        html += `<h3 style="text-align: center; font-weight: bold; margin-bottom: 12px;">${title}</h3>`;
+      }
+      
+      if (content) {
+        html += `<p>${content.replace(/\n/g, '<br>')}</p>`;
+      }
+      
+      html += `</div>`;
+    }
+  });
+  
+
+  html += `<div class="followup-container">
+    <label>Ask another question about ${studentName}'s academic path:</label>
+    <div class="followup-input-group">
+      <input type="text" id="followupInput" placeholder="E.g., What are the admission requirements? What internships are available?" />
+      <button class="followup-btn" onclick="sendFollowup()">Ask</button>
+    </div>
+  </div>`;
+  
+  return `<div class="ai-response">${html}</div>`;
+}
+
+async function sendFollowup(btn) {
+
+  let input;
+  if (btn) {
+    input = btn.parentElement.querySelector('.followupInput');
+  } else {
+    input = document.getElementById('followupInput');
+  }
+  
+  const question = input.value.trim();
+  
+  if (!question) return;
+  
+  const output = document.getElementById('programSuggestions');
+  const appendDiv = document.createElement('div');
+  appendDiv.innerHTML = `<div class='response-section section-resume' style='margin-top: 20px;'><h3 style='text-align: center; font-weight: bold;'>Your Question</h3><p>${question}</p></div>`;
+  output.appendChild(appendDiv);
+  
+  input.value = '';
+  input.disabled = true;
+  
+  const loadingDiv = document.createElement('div');
+  loadingDiv.innerHTML = `<div class='response-section section-resume' style='margin-top: 20px;'><p style='text-align: center;'>🤖 Thinking...</p></div>`;
+  output.appendChild(loadingDiv);
+  
+  try {
+    const response = await fetch("http://localhost:3000/ask-ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: question })
+    });
+
+    const data = await response.json();
+    output.removeChild(loadingDiv);
+    
+    const responseDiv = document.createElement('div');
+    const answerHtml = `<div class='response-section section-resume' style='margin-top: 20px;'><h3 style='text-align: center; font-weight: bold;'>AI Response</h3><p>${data.reply.replace(/\n/g, '<br>')}</p></div>`;
+    responseDiv.innerHTML = answerHtml;
+    output.appendChild(responseDiv);
+    
+
+    const followupDiv = document.createElement('div');
+    followupDiv.innerHTML = `<div class="followup-container">
+      <label>Ask another question:</label>
+      <div class="followup-input-group">
+        <input type="text" class="followupInput" placeholder="Ask anything else..." />
+        <button class="followup-btn" onclick="sendFollowup(this)">Ask</button>
+      </div>
+    </div>`;
+    output.appendChild(followupDiv);
+    
+    input.disabled = false;
+    
+  } catch (error) {
+    output.removeChild(loadingDiv);
+    input.disabled = false;
+    const errorDiv = document.createElement('div');
+    errorDiv.innerHTML = `<div class='response-section section-resume' style='margin-top: 20px;'><p style='text-align: center; color: #ff6b6b;'>⚠ Error sending question. Try again.</p></div>`;
+    output.appendChild(errorDiv);
+  }
+}
+
+async function showPrograms() {
+
+  const name = document.getElementById("nameInput").value;
+  const age = document.getElementById("ageInput").value;
+  const level = document.getElementById("levelSelect").value;
+  const interest = document.getElementById("interestInput").value;
+  const ambition = document.getElementById("ambitionInput").value;
+  const output = document.getElementById("programSuggestions");
+
+  if (!name || !interest || level === "Select Level") {
+    output.innerHTML = "<div class='ai-response'><div class='response-section section-resume'><h2>⚠ Error</h2><p>Please complete all required fields.</p></div></div>";
+    return;
+  }
+
+  output.innerHTML = "<div class='ai-response'><div class='response-section section-resume'><h2>🤖 Processing</h2><p>AI is analyzing your profile...</p></div></div>";
+
+  const prompt = `You are an academic advisor. Based on this student profile, provide recommendations:
+
+Student: ${name}, Age: ${age}, Level: ${level}, Interest: ${interest}, Ambition: ${ambition}
+
+Be specific and practical.`;
+
+  try {
+    const response = await fetch("http://localhost:3000/ask-ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await response.json();
+    output.innerHTML = formatResponseSections(data.reply, name);
+
+  } catch (error) {
+    output.innerHTML = "<div class='ai-response'><div class='response-section section-resume'><h2>⚠ Error</h2><p>AI server not responding.</p></div></div>";
+  }
+}
+
+
+</script>
+
+</body>
+</html>
